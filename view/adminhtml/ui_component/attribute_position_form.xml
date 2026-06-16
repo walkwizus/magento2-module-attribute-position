@@ -40,6 +40,7 @@
                     <item name="addButton" xsi:type="boolean">false</item>
                     <item name="deleteButton" xsi:type="boolean">false</item>
                     <item name="identificationProperty" xsi:type="string">entity_id</item>
+                    <item name="pageSize" xsi:type="string">999</item>
                     <item name="dndConfig" xsi:type="array">
                         <item name="enabled" xsi:type="boolean">true</item>
                         <item name="component" xsi:type="string">Magento_Ui/js/dynamic-rows/dnd</item>
