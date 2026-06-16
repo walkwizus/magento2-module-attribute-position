@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:UiComponent/etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">attribute_position_form.attribute_position_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Attributes Position</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save" class="Walkwizus\AttributePosition\Block\Adminhtml\Button\Save"/>
+        </buttons>
+        <namespace>attribute_position_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>attribute_position_form.attribute_position_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="attribute_position_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="attribute_position/position/save"/>
+        </settings>
+        <dataProvider class="Walkwizus\AttributePosition\Ui\DataProvider\Attribute\FormDataProvider" name="attribute_position_form_data_source"/>
+    </dataSource>
+
+    <fieldset name="general">
+        <settings>
+            <label translate="true">Positions</label>
+        </settings>
+        <dynamicRows name="positions">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/dynamic-rows/dynamic-rows</item>
+                    <item name="addButton" xsi:type="boolean">false</item>
+                    <item name="deleteButton" xsi:type="boolean">false</item>
+                    <item name="identificationProperty" xsi:type="string">entity_id</item>
+                    <item name="dndConfig" xsi:type="array">
+                        <item name="enabled" xsi:type="boolean">true</item>
+                        <item name="component" xsi:type="string">Magento_Ui/js/dynamic-rows/dnd</item>
+                        <item name="template" xsi:type="string">ui/dynamic-rows/cells/dnd</item>
+                        <item name="draggableElementClass" xsi:type="string">_dragged</item>
+                        <item name="tableClass" xsi:type="string">table.admin__dynamic-rows</item>
+                    </item>
+                </item>
+            </argument>
+            <container name="record" component="Magento_Ui/js/dynamic-rows/record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="is_collection" xsi:type="boolean">true</item>
+                        <item name="componentType" xsi:type="string">container</item>
+                    </item>
+                </argument>
+                <field name="entity_id" formElement="input">
+                    <settings>
+                        <dataType>text</dataType>
+                        <visible>false</visible>
+                    </settings>
+                </field>
+                <field name="attribute_code" formElement="input">
+                    <settings>
+                        <dataType>text</dataType>
+                        <visible>false</visible>
+                    </settings>
+                </field>
+                <field name="frontend_label" formElement="input">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Attribut</label>
+                        <elementTmpl>ui/form/element/text</elementTmpl>
+                    </settings>
+                </field>
+                <field name="position" formElement="input">
+                    <settings>
+                        <dataType>number</dataType>
+                        <visible>false</visible>
+                        <dataScope>position</dataScope>
+                    </settings>
+                </field>
+                <field name="sort_order" formElement="input">
+                    <settings>
+                        <dataType>number</dataType>
+                        <visible>false</visible>
+                        <dataScope>sort_order</dataScope>
+                    </settings>
+                </field>
+            </container>
+        </dynamicRows>
+    </fieldset>
+</form>

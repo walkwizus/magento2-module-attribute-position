@@ -1,0 +1,18 @@
+{
+    "walkwizus_attribute_position": {
+        "column": {
+            "entity_id": true,
+            "attribute_code": true,
+            "store_id": true,
+            "sort_order": true
+        },
+        "index": {
+            "WALKWIZUS_ATTRIBUTE_POSITION_SORT_ORDER": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "WALKWIZUS_ATTRIBUTE_POSITION_STORE_ID_STORE_STORE_ID": true,
+            "WALKWIZUS_ATTRIBUTE_POSITION_ATTRIBUTE_CODE_STORE_ID": true
+        }
+    }
+}

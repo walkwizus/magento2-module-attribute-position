@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Backend/etc/menu.xsd">
+    <menu>
+        <add id="Walkwizus_AttributePosition::position"
+             title="Manage Attribute Position"
+             module="Walkwizus_AttributePosition"
+             sortOrder="30"
+             parent="Magento_Catalog::catalog_attributes_attributes"
+             action="attribute_position/position/index"
+             resource="Walkwizus_AttributePosition::manage_position"/>
+    </menu>
+</config>

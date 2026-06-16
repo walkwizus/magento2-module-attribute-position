@@ -1,0 +1,22 @@
+{
+    "name": "walkwizus/magento2-module-attribute-position",
+    "description": "Attribute Position on PDP",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "Jimmy Carricart",
+            "email": "jimmy@walkwizus.fr"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Walkwizus\\AttributePosition\\": ""
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
